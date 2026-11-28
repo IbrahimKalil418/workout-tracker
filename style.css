@@ -211,6 +211,112 @@ li {
         font-size: 14px;
     }
 }
+/* VERSION 5 - WORKOUT CARD DESIGN */
 
+#workoutList {
+    list-style: none;
+    padding: 0;
+    margin-top: 24px;
+}
+
+#workoutList .workout-card {
+    display: block;
+    background: #1f2937;
+    border: 1px solid #374151;
+    border-left: 4px solid #4776ed;
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 16px;
+    color: #f3f4f6;
+}
+
+.workout-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.workout-title {
+    font-size: 21px;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.workout-category {
+    background: #253b65;
+    color: #93b4ff;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.workout-date {
+    color: #9ca3af;
+    font-size: 13px;
+    margin-top: 10px;
+    margin-bottom: 16px;
+}
+
+.workout-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.workout-stat {
+    background: #111827;
+    border-radius: 12px;
+    padding: 14px;
+    min-width: 0;
+}
+
+.workout-stat .stat-label {
+    display: block;
+    color: #9ca3af;
+    font-size: 12px;
+    margin-bottom: 6px;
+}
+
+.workout-stat .stat-value {
+    display: block;
+    color: #ffffff;
+    font-size: 19px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.workout-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+#workoutList .workout-actions button {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+    margin: 0;
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+#workoutList .edit-button {
+    background: #315bdb;
+    color: #ffffff;
+    border: 1px solid #315bdb;
+}
+
+#workoutList .delete-button {
+    background: #451f24;
+    color: #fca5a5;
+    border: 1px solid #7f2929;
+}
 
 
