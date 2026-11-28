@@ -1,5 +1,5 @@
 
-console.log("VERSION 3 - SETS REPS WEIGHT");
+console.log("VERSION 4 - EDIT WORKOUTS");
 
 const button = document.getElementById("addWorkoutBtn");
 const workoutNameInput = document.getElementById("workoutName");
@@ -11,6 +11,29 @@ const workoutWeightInput = document.getElementById("workoutWeight");
 const workoutList = document.getElementById("workoutList");
 
 let workouts = JSON.parse(localStorage.getItem("workouts")) || [];
+let editingIndex = -1;
+
+const cancelButton = document.createElement("button");
+cancelButton.textContent = "Cancel Edit";
+cancelButton.style.display = "none";
+cancelButton.type = "button";
+
+button.insertAdjacentElement("afterend", cancelButton);
+
+cancelButton.addEventListener("click", resetForm);
+
+function resetForm() {
+    workoutNameInput.value = "";
+    workoutDurationInput.value = "";
+    workoutCategoryInput.value = "";
+    workoutSetsInput.value = "";
+    workoutRepsInput.value = "";
+    workoutWeightInput.value = "";
+
+    editingIndex = -1;
+    button.textContent = "Add Workout";
+    cancelButton.style.display = "none";
+}
 
 function displayWorkouts() {
     workoutList.innerHTML = "";
@@ -39,16 +62,53 @@ function displayWorkouts() {
 
         newWorkout.textContent = details;
 
+        const editButton = document.createElement("button");
+        editButton.textContent = "Edit";
+        editButton.className = "edit-button";
+        editButton.type = "button";
+
+        editButton.addEventListener("click", function() {
+            editingIndex = index;
+
+            workoutNameInput.value = workout.name;
+            workoutDurationInput.value = workout.duration;
+            workoutCategoryInput.value = workout.category || "";
+            workoutSetsInput.value = workout.sets ?? "";
+            workoutRepsInput.value = workout.reps ?? "";
+            workoutWeightInput.value = workout.weight ?? "";
+
+            button.textContent = "Save Changes";
+            cancelButton.style.display = "block";
+
+            workoutNameInput.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+        });
+
         const deleteButton = document.createElement("button");
         deleteButton.textContent = "Delete";
         deleteButton.className = "delete-button";
+        deleteButton.type = "button";
 
         deleteButton.addEventListener("click", function() {
+            if (!confirm("Delete this workout?")) {
+                return;
+            }
+
             workouts.splice(index, 1);
+
+            if (editingIndex === index) {
+                resetForm();
+            } else if (editingIndex > index) {
+                editingIndex--;
+            }
+
             localStorage.setItem("workouts", JSON.stringify(workouts));
             displayWorkouts();
         });
 
+        newWorkout.appendChild(editButton);
         newWorkout.appendChild(deleteButton);
         workoutList.appendChild(newWorkout);
     });
@@ -77,26 +137,28 @@ button.addEventListener("click", function() {
         return;
     }
 
-    workouts.push({
+    const workoutData = {
         name: name,
         category: category,
         duration: duration,
         sets: sets,
         reps: reps,
         weight: weight,
-        date: new Date().toLocaleDateString()
-    });
+        date: editingIndex === -1
+            ? new Date().toLocaleDateString()
+            : workouts[editingIndex].date
+    };
+
+    if (editingIndex === -1) {
+        workouts.push(workoutData);
+    } else {
+        workouts[editingIndex] = workoutData;
+    }
 
     localStorage.setItem("workouts", JSON.stringify(workouts));
 
+    resetForm();
     displayWorkouts();
-
-    workoutNameInput.value = "";
-    workoutDurationInput.value = "";
-    workoutCategoryInput.value = "";
-    workoutSetsInput.value = "";
-    workoutRepsInput.value = "";
-    workoutWeightInput.value = "";
 });
 
 function updateDashboard() {
@@ -123,4 +185,6 @@ function updateDashboard() {
 }
 
 displayWorkouts();
+
+
 
