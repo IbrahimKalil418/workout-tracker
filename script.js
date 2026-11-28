@@ -1,4 +1,5 @@
 
+
 console.log("NEW SCRIPT LOADED");
 
 const button = document.getElementById("addWorkoutBtn");
@@ -86,4 +87,3 @@ function updateDashboard() {
     document.getElementById("totalMinutes").textContent = totalMinutes;
     document.getElementById("weeklyWorkouts").textContent = weeklyWorkouts;
 }
-
