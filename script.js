@@ -1,5 +1,4 @@
-
-console.log("VERSION 4 - EDIT WORKOUTS");
+console.log("VERSION 5 - WORKOUT CARDS");
 
 const button = document.getElementById("addWorkoutBtn");
 const workoutNameInput = document.getElementById("workoutName");
@@ -35,32 +34,77 @@ function resetForm() {
     cancelButton.style.display = "none";
 }
 
+function createStat(label, value) {
+    const stat = document.createElement("div");
+    stat.className = "workout-stat";
+
+    const statLabel = document.createElement("span");
+    statLabel.className = "stat-label";
+    statLabel.textContent = label;
+
+    const statValue = document.createElement("strong");
+    statValue.className = "stat-value";
+    statValue.textContent = value;
+
+    stat.appendChild(statLabel);
+    stat.appendChild(statValue);
+
+    return stat;
+}
+
 function displayWorkouts() {
     workoutList.innerHTML = "";
     updateDashboard();
 
     workouts.forEach(function(workout, index) {
         const newWorkout = document.createElement("li");
+        newWorkout.className = "workout-card";
 
-        let details =
-            workout.name + " - " +
-            (workout.category || "Uncategorized") + " - " +
-            workout.duration + " minutes - " +
-            workout.date;
+        const header = document.createElement("div");
+        header.className = "workout-header";
 
-        if (workout.sets) {
-            details += " | Sets: " + workout.sets;
-        }
+        const name = document.createElement("h3");
+        name.className = "workout-title";
+        name.textContent = workout.name;
 
-        if (workout.reps) {
-            details += " | Reps: " + workout.reps;
-        }
+        const category = document.createElement("span");
+        category.className = "workout-category";
+        category.textContent = workout.category || "Uncategorized";
 
-        if (workout.weight != null && workout.weight !== "") {
-            details += " | Weight: " + workout.weight + " lbs";
-        }
+        header.appendChild(name);
+        header.appendChild(category);
 
-        newWorkout.textContent = details;
+        const date = document.createElement("div");
+        date.className = "workout-date";
+        date.textContent = workout.date;
+
+        const stats = document.createElement("div");
+        stats.className = "workout-stats";
+
+        stats.appendChild(createStat(
+            "Sets",
+            workout.sets || "—"
+        ));
+
+        stats.appendChild(createStat(
+            "Reps",
+            workout.reps || "—"
+        ));
+
+        stats.appendChild(createStat(
+            "Weight",
+            workout.weight != null && workout.weight !== ""
+                ? workout.weight + " lbs"
+                : "—"
+        ));
+
+        stats.appendChild(createStat(
+            "Duration",
+            workout.duration + " min"
+        ));
+
+        const actions = document.createElement("div");
+        actions.className = "workout-actions";
 
         const editButton = document.createElement("button");
         editButton.textContent = "Edit";
@@ -108,8 +152,14 @@ function displayWorkouts() {
             displayWorkouts();
         });
 
-        newWorkout.appendChild(editButton);
-        newWorkout.appendChild(deleteButton);
+        actions.appendChild(editButton);
+        actions.appendChild(deleteButton);
+
+        newWorkout.appendChild(header);
+        newWorkout.appendChild(date);
+        newWorkout.appendChild(stats);
+        newWorkout.appendChild(actions);
+
         workoutList.appendChild(newWorkout);
     });
 }
@@ -185,6 +235,7 @@ function updateDashboard() {
 }
 
 displayWorkouts();
+
 
 
 
