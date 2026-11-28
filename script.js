@@ -1,4 +1,4 @@
-console.log("VERSION 5 - WORKOUT CARDS");
+console.log("VERSION 6 - SEARCH FILTER SORT");
 
 const button = document.getElementById("addWorkoutBtn");
 const workoutNameInput = document.getElementById("workoutName");
@@ -64,7 +64,64 @@ function displayWorkouts() {
     workoutList.innerHTML = "";
     updateDashboard();
 
-    workouts.forEach(function(workout, index) {
+    const searchTerm = searchInput.value.trim().toLowerCase();
+const selectedCategory = filterCategory.value;
+const selectedSort = sortWorkouts.value;
+
+let visibleWorkouts = workouts.map(function(workout, index) {
+    return { workout, index };
+});
+
+visibleWorkouts = visibleWorkouts.filter(function(item) {
+    const workout = item.workout;
+
+    const matchesSearch = workout.name
+        .toLowerCase()
+        .includes(searchTerm);
+
+    const matchesCategory =
+        selectedCategory === "" ||
+        (workout.category || "Uncategorized") === selectedCategory;
+
+    return matchesSearch && matchesCategory;
+});
+
+visibleWorkouts.sort(function(a, b) {
+    if (selectedSort === "oldest") {
+        return new Date(a.workout.date) -
+            new Date(b.workout.date) ||
+            a.index - b.index;
+    }
+
+    if (selectedSort === "heaviest") {
+        return Number(b.workout.weight || 0) -
+            Number(a.workout.weight || 0);
+    }
+
+    if (selectedSort === "longest") {
+        return Number(b.workout.duration) -
+            Number(a.workout.duration);
+    }
+
+    return new Date(b.workout.date) -
+        new Date(a.workout.date) ||
+        b.index - a.index;
+});
+
+workoutCount.textContent =
+    visibleWorkouts.length +
+    (visibleWorkouts.length === 1
+        ? " workout found"
+        : " workouts found");
+
+if (visibleWorkouts.length === 0) {
+    const emptyMessage = document.createElement("li");
+    emptyMessage.textContent = "No matching workouts found.";
+    emptyMessage.className = "empty-message";
+    workoutList.appendChild(emptyMessage);
+}
+
+visibleWorkouts.forEach(function({ workout, index }) {
         const newWorkout = document.createElement("li");
         newWorkout.className = "workout-card";
 
