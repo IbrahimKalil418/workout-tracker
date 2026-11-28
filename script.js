@@ -11,6 +11,14 @@ const workoutList = document.getElementById("workoutList");
 
 let workouts = JSON.parse(localStorage.getItem("workouts")) || [];
 let editingIndex = -1;
+const searchInput = document.getElementById("searchWorkout");
+const filterCategory = document.getElementById("filterCategory");
+const sortWorkouts = document.getElementById("sortWorkouts");
+const workoutCount = document.getElementById("workoutCount");
+
+searchInput.addEventListener("input", displayWorkouts);
+filterCategory.addEventListener("change", displayWorkouts);
+sortWorkouts.addEventListener("change", displayWorkouts);
 
 const cancelButton = document.createElement("button");
 cancelButton.textContent = "Cancel Edit";
