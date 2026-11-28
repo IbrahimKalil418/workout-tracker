@@ -1,6 +1,6 @@
 
 
-console.log("NEW SCRIPT LOADED");
+console.log("WORKOUT TRACKER UPDATED");
 
 const button = document.getElementById("addWorkoutBtn");
 const workoutNameInput = document.getElementById("workoutName");
