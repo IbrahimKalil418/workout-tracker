@@ -1,11 +1,13 @@
 
-
-console.log("WORKOUT TRACKER UPDATED");
+console.log("VERSION 3 - SETS REPS WEIGHT");
 
 const button = document.getElementById("addWorkoutBtn");
 const workoutNameInput = document.getElementById("workoutName");
 const workoutDurationInput = document.getElementById("workoutDuration");
 const workoutCategoryInput = document.getElementById("workoutCategory");
+const workoutSetsInput = document.getElementById("workoutSets");
+const workoutRepsInput = document.getElementById("workoutReps");
+const workoutWeightInput = document.getElementById("workoutWeight");
 const workoutList = document.getElementById("workoutList");
 
 let workouts = JSON.parse(localStorage.getItem("workouts")) || [];
@@ -17,11 +19,25 @@ function displayWorkouts() {
     workouts.forEach(function(workout, index) {
         const newWorkout = document.createElement("li");
 
-        newWorkout.textContent =
+        let details =
             workout.name + " - " +
             (workout.category || "Uncategorized") + " - " +
             workout.duration + " minutes - " +
             workout.date;
+
+        if (workout.sets) {
+            details += " | Sets: " + workout.sets;
+        }
+
+        if (workout.reps) {
+            details += " | Reps: " + workout.reps;
+        }
+
+        if (workout.weight != null && workout.weight !== "") {
+            details += " | Weight: " + workout.weight + " lbs";
+        }
+
+        newWorkout.textContent = details;
 
         const deleteButton = document.createElement("button");
         deleteButton.textContent = "Delete";
@@ -38,15 +54,26 @@ function displayWorkouts() {
     });
 }
 
-displayWorkouts();
-
 button.addEventListener("click", function() {
     const name = workoutNameInput.value.trim();
     const duration = workoutDurationInput.value;
     const category = workoutCategoryInput.value;
+    const sets = workoutSetsInput.value;
+    const reps = workoutRepsInput.value;
+    const weight = workoutWeightInput.value;
 
     if (name === "" || duration === "" || Number(duration) <= 0) {
         alert("Please enter a workout name and valid duration.");
+        return;
+    }
+
+    if (
+        !workoutDurationInput.checkValidity() ||
+        !workoutSetsInput.checkValidity() ||
+        !workoutRepsInput.checkValidity() ||
+        !workoutWeightInput.checkValidity()
+    ) {
+        alert("Please enter valid workout details.");
         return;
     }
 
@@ -54,6 +81,9 @@ button.addEventListener("click", function() {
         name: name,
         category: category,
         duration: duration,
+        sets: sets,
+        reps: reps,
+        weight: weight,
         date: new Date().toLocaleDateString()
     });
 
@@ -63,6 +93,10 @@ button.addEventListener("click", function() {
 
     workoutNameInput.value = "";
     workoutDurationInput.value = "";
+    workoutCategoryInput.value = "";
+    workoutSetsInput.value = "";
+    workoutRepsInput.value = "";
+    workoutWeightInput.value = "";
 });
 
 function updateDashboard() {
@@ -87,3 +121,6 @@ function updateDashboard() {
     document.getElementById("totalMinutes").textContent = totalMinutes;
     document.getElementById("weeklyWorkouts").textContent = weeklyWorkouts;
 }
+
+displayWorkouts();
+
