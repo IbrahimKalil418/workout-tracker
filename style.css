@@ -3,112 +3,208 @@
     box-sizing: border-box;
 }
 
+:root {
+    color-scheme: dark;
+    --background: #0b1120;
+    --surface: #111827;
+    --card: #1e293b;
+    --primary: #3b82f6;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --border: #334155;
+}
+
 body {
-    font-family: Arial, sans-serif;
-    background-color: #f1f4f8;
-    color: #263445;
+    font-family: -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
     margin: 0;
     padding: 20px;
+    min-height: 100vh;
 }
 
 .container {
-    background-color: white;
-    max-width: 550px;
+    background: var(--surface);
+    max-width: 600px;
     width: 100%;
-    margin: 30px auto;
-    padding: 30px 20px;
-    border-radius: 16px;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.07);
+    margin: 20px auto;
+    padding: 28px 20px;
+    border-radius: 24px;
+    border: 1px solid var(--border);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
 }
 
 h1 {
-    color: #20354a;
+    color: var(--text);
     font-size: 30px;
-    margin-bottom: 10px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin: 0 0 12px;
 }
 
 h2 {
-    color: #263445;
+    color: var(--text);
+    font-size: 20px;
     margin-top: 28px;
+    margin-bottom: 16px;
 }
 
 p {
-    color: #687789;
-    margin-bottom: 25px;
+    color: var(--muted);
 }
 
-input {
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin: 20px 0 30px;
+}
+
+.stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px 8px;
+    text-align: center;
+}
+
+.stat-card h3 {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+    margin: 0 0 12px;
+}
+
+.stat-card p {
+    font-size: 28px;
+    font-weight: 800;
+    color: #60a5fa;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+input,
+select {
     display: block;
     width: 100%;
-    padding: 14px;
+    min-width: 0;
+    min-height: 52px;
+    padding: 15px;
     margin: 12px 0;
-    border-radius: 8px;
-    border: 1px solid #d5dce5;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-family: inherit;
     font-size: 16px;
 }
 
-input:focus {
-    outline: 2px solid #3498db;
+input::placeholder {
+    color: var(--muted);
+}
+
+input:focus,
+select:focus {
+    outline: 2px solid var(--primary);
     border-color: transparent;
 }
 
+.exercise-details {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.exercise-details input {
+    padding: 12px 8px;
+    margin: 4px 0;
+}
+
 button {
-    padding: 13px 18px;
+    padding: 14px 18px;
     margin: 8px 0;
-    border-radius: 8px;
+    border-radius: 12px;
     border: none;
-    background-color: #2478c5;
+    background: #2563eb;
     color: white;
     cursor: pointer;
+    font-family: inherit;
     font-size: 16px;
+    font-weight: 600;
+    transition: background 0.2s;
 }
 
 button:hover {
-    background-color: #195d99;
+    background: #1d4ed8;
+}
+
+button:active {
+    opacity: 0.8;
 }
 
 #addWorkoutBtn {
     width: 100%;
-    font-weight: bold;
+    min-height: 54px;
+    font-weight: 700;
+    margin-top: 12px;
 }
 
 ul {
     list-style: none;
     padding: 0;
+    margin-top: 24px;
 }
 
 li {
-    background: #f5f8fc;
+    background: var(--card);
     margin: 12px 0;
-    padding: 15px;
-    border-radius: 10px;
-    border: 1px solid #e3e9f0;
+    padding: 18px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.7;
     text-align: left;
     overflow-wrap: anywhere;
 }
 
 .delete-button {
-    background-color: #e74c3c;
-    color: white;
-    margin-left: 10px;
+    display: block;
+    background: #451a1a;
+    color: #fca5a5;
+    border: 1px solid #7f1d1d;
+    font-size: 14px;
+    padding: 10px 16px;
+    margin: 14px 0 0;
 }
 
 .delete-button:hover {
-    background-color: #c0392b;
+    background: #7f1d1d;
 }
 
 @media (max-width: 480px) {
     body {
-        padding: 12px;
+        padding: 10px;
     }
 
     .container {
-        margin: 12px auto;
-        padding: 24px 16px;
+        margin: 10px auto;
+        padding: 24px 14px;
+        border-radius: 20px;
     }
 
     h1 {
-        font-size: 26px;
+        font-size: 28px;
+    }
+
+    .stat-card p {
+        font-size: 24px;
+    }
+
+    .exercise-details {
+        grid-template-columns: 1fr;
+        gap: 4px;
     }
 
     li {
@@ -117,33 +213,4 @@ li {
 }
 
 
-/* Dashboard Statistics */
-
-.dashboard {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-    margin: 20px 0 30px;
-}
-
-.stat-card {
-    background-color: #f1f6fc;
-    border: 1px solid #dce8f5;
-    border-radius: 12px;
-    padding: 15px 8px;
-    text-align: center;
-}
-
-.stat-card h3 {
-    font-size: 12px;
-    color: #687789;
-    margin: 0 0 12px;
-}
-
-.stat-card p {
-    font-size: 26px;
-    font-weight: bold;
-    color: #2478c5;
-    margin: 0;
-}
 
