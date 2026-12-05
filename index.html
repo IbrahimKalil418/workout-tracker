@@ -31,6 +31,55 @@
 
         <input
             type="text"
+            
+<section class="fitness-goals">
+
+    <h2>My Fitness Goals</h2>
+
+    <div class="goal-settings">
+        <label for="weeklyGoal">Weekly Workout Target</label>
+
+        <input
+            type="number"
+            id="weeklyGoal"
+            min="1"
+            max="100"
+            value="3"
+        >
+    </div>
+
+    <div class="goal-progress-header">
+        <span>Weekly Progress</span>
+        <strong id="goalProgress">0 / 3 workouts</strong>
+    </div>
+
+    <div class="goal-progress-track">
+        <div id="goalBar" class="goal-progress-bar"></div>
+    </div>
+
+    <p id="goalMessage">3 workouts remaining</p>
+
+    <div class="streak-grid">
+
+        <div class="streak-card">
+            <span>🔥 Current Streak</span>
+            <strong id="currentStreak">0 days</strong>
+        </div>
+
+        <div class="streak-card">
+            <span>🏆 Longest Streak</span>
+            <strong id="longestStreak">0 days</strong>
+        </div>
+
+    </div>
+
+    <div class="weekly-activity-card">
+        <h3>Weekly Activity</h3>
+        <div id="weeklyActivity"></div>
+    </div>
+
+</section>
+
             id="workoutName"
             placeholder="Workout Name"
         >
