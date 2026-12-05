@@ -301,6 +301,171 @@ function updateDashboard() {
 
 displayWorkouts();
 
+/* VERSION 7 - FITNESS GOALS AND STREAKS */
+
+function getDayKey(date) {
+    return Date.UTC(
+        date.getFullYear(),
+        date.getMonth(),
+        date.getDate()
+    ) / 86400000;
+}
+
+function updateFitnessGoals() {
+    const goalInput = document.getElementById("weeklyGoal");
+
+    if (!goalInput) return;
+
+    const goal = Number(localStorage.getItem("weeklyGoal")) || 3;
+
+    goalInput.value = goal;
+
+    const today = getDayKey(new Date());
+    const startOfWeek = today - new Date().getDay();
+
+    const workoutDays = new Set();
+
+    let weeklyCount = 0;
+
+    workouts.forEach(function(workout) {
+        const date = new Date(workout.date);
+
+        if (isNaN(date.getTime())) return;
+
+        const day = getDayKey(date);
+
+        if (day > today) return;
+
+        workoutDays.add(day);
+
+        if (day >= startOfWeek) {
+            weeklyCount++;
+        }
+    });
+
+    const percentage = Math.min(
+        100,
+        Math.round((weeklyCount / goal) * 100)
+    );
+
+    document.getElementById("goalProgress").textContent =
+        weeklyCount + " / " + goal + " workouts";
+
+    document.getElementById("goalBar").style.width =
+        percentage + "%";
+
+    document.getElementById("goalMessage").textContent =
+        weeklyCount >= goal
+            ? "Weekly goal completed!"
+            : (goal - weeklyCount) + " workouts remaining";
+
+    let currentStreak = 0;
+
+    let checkDay = workoutDays.has(today)
+        ? today
+        : today - 1;
+
+    while (workoutDays.has(checkDay)) {
+        currentStreak++;
+        checkDay--;
+    }
+
+    const sortedDays = Array.from(workoutDays)
+        .sort(function(a, b) {
+            return a - b;
+        });
+
+    let longestStreak = 0;
+    let runningStreak = 0;
+
+    sortedDays.forEach(function(day, index) {
+        if (
+            index > 0 &&
+            day === sortedDays[index - 1] + 1
+        ) {
+            runningStreak++;
+        } else {
+            runningStreak = 1;
+        }
+
+        longestStreak = Math.max(
+            longestStreak,
+            runningStreak
+        );
+    });
+
+    document.getElementById("currentStreak").textContent =
+        currentStreak + (currentStreak === 1 ? " day" : " days");
+
+    document.getElementById("longestStreak").textContent =
+        longestStreak + (longestStreak === 1 ? " day" : " days");
+
+    const activity = document.getElementById("weeklyActivity");
+
+    activity.innerHTML = "";
+
+    const labels = ["S", "M", "T", "W", "T", "F", "S"];
+
+    labels.forEach(function(label, index) {
+        const item = document.createElement("div");
+
+        item.className = "activity-day";
+
+        const dayLabel = document.createElement("span");
+        dayLabel.textContent = label;
+
+        const circle = document.createElement("div");
+
+        const completed = workoutDays.has(
+            startOfWeek + index
+        );
+
+        circle.className = completed
+            ? "activity-circle completed"
+            : "activity-circle";
+
+        circle.textContent = completed ? "✓" : "–";
+
+        item.appendChild(dayLabel);
+        item.appendChild(circle);
+
+        activity.appendChild(item);
+    });
+}
+
+function initializeFitnessGoals() {
+    const goalInput = document.getElementById("weeklyGoal");
+
+    if (!goalInput) return;
+
+    goalInput.addEventListener("change", function() {
+        const goal = Number(goalInput.value);
+
+        if (!Number.isInteger(goal) || goal < 1 || goal > 100) {
+            alert("Enter a goal between 1 and 100 workouts.");
+            updateFitnessGoals();
+            return;
+        }
+
+        localStorage.setItem("weeklyGoal", goal);
+        updateFitnessGoals();
+    });
+
+    const originalUpdateDashboard = updateDashboard;
+
+    updateDashboard = function() {
+        originalUpdateDashboard();
+        updateFitnessGoals();
+    };
+
+    updateFitnessGoals();
+}
+
+initializeFitnessGoals();
+
+console.log("VERSION 7 - FITNESS GOALS AND STREAKS");
+
+
 
 
 
