@@ -366,4 +366,144 @@ li {
     padding: 24px 12px;
 }
 
+/* VERSION 7 - FITNESS GOALS */
+
+.fitness-goals {
+    background: #171e2b;
+    border: 1px solid #354052;
+    border-radius: 18px;
+    padding: 16px;
+    margin: 24px 0;
+}
+
+.fitness-goals h2 {
+    margin: 0 0 20px;
+    color: #f1f5f9;
+    font-size: 22px;
+}
+
+.goal-settings label {
+    color: #a0aec0;
+    font-size: 14px;
+}
+
+#weeklyGoal {
+    background: #202939;
+    color: #ffffff;
+    border: 1px solid #354052;
+    border-radius: 10px;
+    padding: 12px;
+    width: 100%;
+    margin: 10px 0 20px;
+}
+
+.goal-progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #a0aec0;
+    margin-bottom: 12px;
+}
+
+#goalProgress {
+    color: #80aaff;
+}
+
+.goal-progress-track {
+    height: 12px;
+    background: #303b4e;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.goal-progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(
+        90deg, #315de1, #76a7ff
+    );
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+#goalMessage {
+    color: #a0aec0;
+    font-size: 13px;
+    margin: 12px 0 20px;
+}
+
+.streak-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.streak-card {
+    background: #202939;
+    border: 1px solid #354052;
+    border-radius: 14px;
+    padding: 16px 10px;
+    text-align: center;
+}
+
+.streak-card span {
+    display: block;
+    color: #a0aec0;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.streak-card strong {
+    color: #80aaff;
+    font-size: 25px;
+}
+
+.weekly-activity-card {
+    background: #202939;
+    border-radius: 14px;
+    padding: 14px 10px;
+    margin-top: 14px;
+}
+
+.weekly-activity-card h3 {
+    color: #f1f5f9;
+    font-size: 15px;
+    margin: 0 0 16px;
+}
+
+#weeklyActivity {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 4px;
+}
+
+.activity-day {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: #a0aec0;
+    font-size: 12px;
+}
+
+.activity-circle {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #354052;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #94a3b8;
+    font-weight: bold;
+}
+
+.activity-circle.completed {
+    background: #315de1;
+    color: white;
+}
+
+
 
