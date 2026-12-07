@@ -465,6 +465,183 @@ initializeFitnessGoals();
 
 console.log("VERSION 7 - FITNESS GOALS AND STREAKS");
 
+/* VERSION 8 - WORKOUT ANALYTICS */
+
+function updateAnalytics() {
+    const monthlyElement = document.getElementById("monthlyWorkouts");
+
+    if (!monthlyElement) return;
+
+    const now = new Date();
+
+    const monthlyWorkouts = workouts.filter(function(workout) {
+        const date = new Date(workout.date);
+
+        return date.getMonth() === now.getMonth() &&
+            date.getFullYear() === now.getFullYear() &&
+            date <= now;
+    });
+
+    const totalMinutes = workouts.reduce(function(total, workout) {
+        return total + (Number(workout.duration) || 0);
+    }, 0);
+
+    const average = workouts.length
+        ? Math.round(totalMinutes / workouts.length)
+        : 0;
+
+    const hours = Math.floor(totalMinutes / 60);
+    const minutes = totalMinutes % 60;
+
+    const trainingTime = hours > 0
+        ? hours + "h " + minutes + "m"
+        : minutes + " min";
+
+    const categories = new Map();
+
+    workouts.forEach(function(workout) {
+        if (!workout.category) return;
+
+        categories.set(
+            workout.category,
+            (categories.get(workout.category) || 0) + 1
+        );
+    });
+
+    const rankedCategories = Array.from(categories.entries())
+        .sort(function(a, b) {
+            return b[1] - a[1];
+        });
+
+    let topCategory = "—";
+
+    if (rankedCategories.length > 0) {
+        topCategory = rankedCategories[0][0];
+
+        if (
+            rankedCategories.length > 1 &&
+            rankedCategories[0][1] === rankedCategories[1][1]
+        ) {
+            topCategory = "Tie";
+        }
+    }
+
+    monthlyElement.textContent = monthlyWorkouts.length;
+
+    document.getElementById("totalTrainingTime").textContent =
+        trainingTime;
+
+    document.getElementById("averageWorkout").textContent =
+        average + " min";
+
+    document.getElementById("topCategory").textContent =
+        topCategory;
+
+    updateWeeklyChart();
+}
+
+function updateWeeklyChart() {
+    const chart = document.getElementById("weeklyChart");
+
+    if (!chart) return;
+
+    chart.innerHTML = "";
+
+    const now = new Date();
+    const today = getDayKey(now);
+    const startOfWeek = today - now.getDay();
+
+    const weeks = [];
+
+    for (let i = 3; i >= 0; i--) {
+        const start = startOfWeek - (i * 7);
+        const end = start + 6;
+
+        const count = workouts.filter(function(workout) {
+            const date = new Date(workout.date);
+
+            if (isNaN(date.getTime())) return false;
+
+            const day = getDayKey(date);
+
+            return day >= start &&
+                day <= end &&
+                day <= today;
+        }).length;
+
+        weeks.push({
+            label: i === 0
+                ? "This week"
+                : i === 1
+                    ? "Last week"
+                    : i + " weeks ago",
+            count: count
+        });
+    }
+
+    const maxCount = Math.max(
+        1,
+        ...weeks.map(function(week) {
+            return week.count;
+        })
+    );
+
+    weeks.forEach(function(week) {
+        const row = document.createElement("div");
+        row.style.marginBottom = "16px";
+
+        const label = document.createElement("div");
+
+        label.style.display = "flex";
+        label.style.justifyContent = "space-between";
+        label.style.fontSize = "13px";
+        label.style.marginBottom = "8px";
+
+        const name = document.createElement("span");
+        name.textContent = week.label;
+
+        const count = document.createElement("strong");
+
+        count.textContent = week.count +
+            (week.count === 1 ? " workout" : " workouts");
+
+        label.appendChild(name);
+        label.appendChild(count);
+
+        const track = document.createElement("div");
+
+        track.style.background = "#374151";
+        track.style.height = "12px";
+        track.style.borderRadius = "8px";
+        track.style.overflow = "hidden";
+
+        const bar = document.createElement("div");
+
+        bar.style.width =
+            (week.count / maxCount * 100) + "%";
+
+        bar.style.height = "100%";
+        bar.style.background = "#6488ed";
+        bar.style.borderRadius = "8px";
+
+        track.appendChild(bar);
+        row.appendChild(label);
+        row.appendChild(track);
+        chart.appendChild(row);
+    });
+}
+
+const dashboardBeforeAnalytics = updateDashboard;
+
+updateDashboard = function() {
+    dashboardBeforeAnalytics();
+    updateAnalytics();
+};
+
+updateAnalytics();
+
+console.log("VERSION 8 - WORKOUT ANALYTICS");
+
 
 
 
