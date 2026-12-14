@@ -918,6 +918,65 @@ updateEnhancedTimer();
 
 setInterval(updateEnhancedTimer, 100);
 
+// VERSION 9.1 - ALARM SOUND
+
+let timerAudioContext;
+
+function prepareTimerAudio() {
+    try {
+        const AudioContextClass =
+            window.AudioContext ||
+            window.webkitAudioContext;
+
+        if (!timerAudioContext) {
+            timerAudioContext = new AudioContextClass();
+        }
+
+        if (timerAudioContext.state === "suspended") {
+            timerAudioContext.resume().catch(() => {});
+        }
+    } catch (error) {
+        console.warn("Timer audio unavailable", error);
+    }
+}
+
+function playTimerAlarm() {
+    if (!timerAlarm.checked || !timerAudioContext) {
+        return;
+    }
+
+    const now = timerAudioContext.currentTime;
+
+    for (let i = 0; i < 3; i++) {
+        const oscillator = timerAudioContext.createOscillator();
+        const gain = timerAudioContext.createGain();
+
+        const start = now + i * 0.5;
+
+        oscillator.type = "sine";
+        oscillator.frequency.value = 880;
+
+        gain.gain.setValueAtTime(0.25, start);
+        gain.gain.exponentialRampToValueAtTime(
+            0.001, start + 0.3
+        );
+
+        oscillator.connect(gain);
+        gain.connect(timerAudioContext.destination);
+
+        oscillator.start(start);
+        oscillator.stop(start + 0.3);
+    }
+}
+
+startTimerBtn.addEventListener(
+    "click", prepareTimerAudio
+);
+
+pauseTimerBtn.addEventListener(
+    "click", prepareTimerAudio
+);
+
 
 
 
