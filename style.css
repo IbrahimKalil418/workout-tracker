@@ -631,5 +631,58 @@ li {
     cursor: not-allowed;
 }
 
+/* VERSION 9.1 - COUNTDOWN AND ALARM */
+
+.timer-mode {
+    margin-bottom: 15px;
+}
+
+.timer-mode select {
+    width: 100%;
+    background: #0d1117;
+    color: #ffffff;
+    border: 1px solid #30363d;
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 16px;
+}
+
+.countdown-inputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.countdown-inputs input {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    text-align: center;
+    font-size: 18px;
+}
+
+#countdownSettings[hidden] {
+    display: none;
+}
+
+.alarm-setting {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #9ca3af;
+    font-size: 14px;
+    margin: 15px 0;
+}
+
+.alarm-setting input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: #16a34a;
+}
+
+
 
 
