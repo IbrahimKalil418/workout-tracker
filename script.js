@@ -642,6 +642,151 @@ updateAnalytics();
 
 console.log("VERSION 8 - WORKOUT ANALYTICS");
 
+// VERSION 9 - WORKOUT TIMER
+
+const timerDisplay = document.getElementById("timerDisplay");
+const timerStatus = document.getElementById("timerStatus");
+const startTimerBtn = document.getElementById("startTimer");
+const pauseTimerBtn = document.getElementById("pauseTimer");
+const finishTimerBtn = document.getElementById("finishTimer");
+const resetTimerBtn = document.getElementById("resetTimer");
+
+let workoutTimer = JSON.parse(
+    localStorage.getItem("workoutTimer")
+) || {
+    startedAt: null,
+    elapsed: 0,
+    state: "ready"
+};
+
+function saveWorkoutTimer() {
+    localStorage.setItem(
+        "workoutTimer",
+        JSON.stringify(workoutTimer)
+    );
+}
+
+function getTimerElapsed() {
+    return workoutTimer.elapsed +
+        (workoutTimer.state === "running"
+            ? Date.now() - workoutTimer.startedAt
+            : 0);
+}
+
+function updateWorkoutTimer() {
+    const seconds = Math.floor(
+        Math.max(0, getTimerElapsed()) / 1000
+    );
+
+    const hours = Math.floor(seconds / 3600);
+    const minutes = Math.floor((seconds % 3600) / 60);
+    const remainingSeconds = seconds % 60;
+
+    timerDisplay.textContent = [
+        hours,
+        minutes,
+        remainingSeconds
+    ].map(number =>
+        String(number).padStart(2, "0")
+    ).join(":");
+
+    startTimerBtn.disabled =
+        workoutTimer.state === "running" ||
+        workoutTimer.state === "paused";
+
+    pauseTimerBtn.disabled =
+        workoutTimer.state !== "running" &&
+        workoutTimer.state !== "paused";
+
+    finishTimerBtn.disabled =
+        workoutTimer.state !== "running" &&
+        workoutTimer.state !== "paused";
+
+    pauseTimerBtn.textContent =
+        workoutTimer.state === "paused"
+            ? "Resume"
+            : "Pause";
+
+    const messages = {
+        ready: "Ready to train",
+        running: "Workout in progress",
+        paused: "Workout paused",
+        finished: "Workout completed!"
+    };
+
+    timerStatus.textContent =
+        messages[workoutTimer.state];
+}
+
+startTimerBtn.addEventListener("click", () => {
+    workoutTimer.elapsed = 0;
+    workoutTimer.startedAt = Date.now();
+    workoutTimer.state = "running";
+
+    saveWorkoutTimer();
+    updateWorkoutTimer();
+});
+
+pauseTimerBtn.addEventListener("click", () => {
+    if (workoutTimer.state === "running") {
+        workoutTimer.elapsed = getTimerElapsed();
+        workoutTimer.startedAt = null;
+        workoutTimer.state = "paused";
+    } else if (workoutTimer.state === "paused") {
+        workoutTimer.startedAt = Date.now();
+        workoutTimer.state = "running";
+    }
+
+    saveWorkoutTimer();
+    updateWorkoutTimer();
+});
+
+finishTimerBtn.addEventListener("click", () => {
+    workoutTimer.elapsed = getTimerElapsed();
+    workoutTimer.startedAt = null;
+    workoutTimer.state = "finished";
+
+    const duration = Math.max(
+        1,
+        Math.round(workoutTimer.elapsed / 60000)
+    );
+
+    document.getElementById("workoutDuration").value =
+        duration;
+
+    saveWorkoutTimer();
+    updateWorkoutTimer();
+});
+
+resetTimerBtn.addEventListener("click", () => {
+    if (
+        workoutTimer.state === "running" ||
+        workoutTimer.state === "paused"
+    ) {
+        if (!confirm("Reset your current workout timer?")) {
+            return;
+        }
+    }
+
+    workoutTimer = {
+        startedAt: null,
+        elapsed: 0,
+        state: "ready"
+    };
+
+    saveWorkoutTimer();
+    updateWorkoutTimer();
+});
+
+setInterval(updateWorkoutTimer, 250);
+
+document.addEventListener(
+    "visibilitychange",
+    updateWorkoutTimer
+);
+
+updateWorkoutTimer();
+
 
 
 
