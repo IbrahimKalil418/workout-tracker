@@ -819,6 +819,105 @@ timerMode.addEventListener(
 
 updateCountdownSettings();
 
+// VERSION 9.1 - COUNTDOWN ENGINE
+
+const originalTimerUpdate = updateWorkoutTimer;
+
+function updateEnhancedTimer() {
+    const active =
+        workoutTimer.state === "running" ||
+        workoutTimer.state === "paused";
+
+    timerMode.disabled = active;
+    countdownMinutes.disabled = active;
+    countdownSeconds.disabled = active;
+
+    if (
+        workoutTimer.mode === "countdown" &&
+        workoutTimer.state === "running" &&
+        getTimerElapsed() >= workoutTimer.target
+    ) {
+        workoutTimer.elapsed = workoutTimer.target;
+        workoutTimer.startedAt = null;
+        workoutTimer.state = "finished";
+
+        saveWorkoutTimer();
+    }
+
+    originalTimerUpdate();
+
+    if (timerMode.value === "countdown") {
+        const remaining =
+            workoutTimer.state === "ready"
+                ? getCountdownDuration()
+                : Math.max(
+                    0,
+                    workoutTimer.target - getTimerElapsed()
+                );
+
+        const totalSeconds = Math.ceil(remaining / 1000);
+
+        timerDisplay.textContent = [
+            Math.floor(totalSeconds / 3600),
+            Math.floor((totalSeconds % 3600) / 60),
+            totalSeconds % 60
+        ].map(n => String(n).padStart(2, "0")).join(":");
+
+        if (
+            workoutTimer.state === "finished" &&
+            remaining === 0
+        ) {
+            timerStatus.textContent = "Time is up!";
+        }
+    }
+}
+
+startTimerBtn.addEventListener("click", () => {
+    workoutTimer.mode = timerMode.value;
+    workoutTimer.target = getCountdownDuration();
+
+    saveWorkoutTimer();
+    updateEnhancedTimer();
+});
+
+timerMode.addEventListener("change", () => {
+    workoutTimer = {
+        startedAt: null,
+        elapsed: 0,
+        state: "ready",
+        mode: timerMode.value,
+        target: getCountdownDuration()
+    };
+
+    saveWorkoutTimer();
+    updateEnhancedTimer();
+});
+
+countdownMinutes.addEventListener(
+    "input", updateEnhancedTimer
+);
+
+countdownSeconds.addEventListener(
+    "input", updateEnhancedTimer
+);
+
+if (workoutTimer.mode) {
+    timerMode.value = workoutTimer.mode;
+
+    if (workoutTimer.mode === "countdown") {
+        countdownMinutes.value =
+            Math.floor(workoutTimer.target / 60000);
+
+        countdownSeconds.value =
+            Math.floor(workoutTimer.target / 1000) % 60;
+    }
+}
+
+updateCountdownSettings();
+updateEnhancedTimer();
+
+setInterval(updateEnhancedTimer, 100);
+
 
 
 
