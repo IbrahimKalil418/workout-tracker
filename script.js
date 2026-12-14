@@ -787,6 +787,38 @@ document.addEventListener(
 
 updateWorkoutTimer();
 
+// VERSION 9.1 - COUNTDOWN SETTINGS
+
+const timerMode = document.getElementById("timerMode");
+const countdownSettings = document.getElementById("countdownSettings");
+const countdownMinutes = document.getElementById("countdownMinutes");
+const countdownSeconds = document.getElementById("countdownSeconds");
+const timerAlarm = document.getElementById("timerAlarm");
+
+function getCountdownDuration() {
+    const minutes = Math.max(
+        0, Math.min(999, Math.floor(Number(countdownMinutes.value) || 0))
+    );
+
+    const seconds = Math.max(
+        0, Math.min(59, Math.floor(Number(countdownSeconds.value) || 0))
+    );
+
+    return (minutes * 60 + seconds) * 1000;
+}
+
+function updateCountdownSettings() {
+    countdownSettings.hidden =
+        timerMode.value !== "countdown";
+}
+
+timerMode.addEventListener(
+    "change",
+    updateCountdownSettings
+);
+
+updateCountdownSettings();
+
 
 
 
