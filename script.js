@@ -778,11 +778,11 @@ resetTimerBtn.addEventListener("click", () => {
     updateWorkoutTimer();
 });
 
-setInterval(updateWorkoutTimer, 250);
+
 
 document.addEventListener(
     "visibilitychange",
-    updateWorkoutTimer
+    () => updateEnhancedTimer()
 );
 
 updateWorkoutTimer();
@@ -976,6 +976,20 @@ startTimerBtn.addEventListener(
 pauseTimerBtn.addEventListener(
     "click", prepareTimerAudio
 );
+
+// VERSION 9.1 - COUNTDOWN VALIDATION
+
+startTimerBtn.addEventListener("click", (event) => {
+    if (
+        timerMode.value === "countdown" &&
+        getCountdownDuration() === 0
+    ) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+
+        alert("Please set a countdown duration.");
+    }
+}, true);
 
 
 
