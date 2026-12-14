@@ -837,11 +837,20 @@ function updateEnhancedTimer() {
         workoutTimer.state === "running" &&
         getTimerElapsed() >= workoutTimer.target
     ) {
-        workoutTimer.elapsed = workoutTimer.target;
-        workoutTimer.startedAt = null;
-        workoutTimer.state = "finished";
+    
+workoutTimer.elapsed = workoutTimer.target;
+workoutTimer.startedAt = null;
+workoutTimer.state = "finished";
 
-        saveWorkoutTimer();
+saveWorkoutTimer();
+
+workoutDurationInput.value = Math.max(
+    1,
+    Math.round(workoutTimer.elapsed / 60000)
+);
+
+playTimerAlarm();
+
     }
 
     originalTimerUpdate();
