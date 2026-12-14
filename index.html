@@ -82,6 +82,37 @@
 <section class="workout-timer">
 
     <h2>Workout Timer</h2>
+    
+<div class="timer-mode">
+    <select id="timerMode">
+        <option value="stopwatch">Stopwatch</option>
+        <option value="countdown">Countdown</option>
+    </select>
+</div>
+
+<div id="countdownSettings" hidden>
+    <div class="countdown-inputs">
+        <input type="number"
+            id="countdownMinutes"
+            placeholder="Minutes"
+            min="0"
+            max="999"
+            value="5">
+
+        <input type="number"
+            id="countdownSeconds"
+            placeholder="Seconds"
+            min="0"
+            max="59"
+            value="0">
+    </div>
+</div>
+
+<label class="alarm-setting">
+    <input type="checkbox" id="timerAlarm" checked>
+    Alarm sound enabled
+</label>
+
 
     <div id="timerDisplay">00:00:00</div>
 
