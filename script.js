@@ -921,7 +921,7 @@ if (workoutTimer.mode) {
             Math.floor(workoutTimer.target / 1000) % 60;
     }
 }
-
+let timerAudioContext;
 updateCountdownSettings();
 updateEnhancedTimer();
 
@@ -929,7 +929,7 @@ setInterval(updateEnhancedTimer, 100);
 
 // VERSION 9.1 - ALARM SOUND
 
-let timerAudioContext;
+
 
 function prepareTimerAudio() {
     try {
