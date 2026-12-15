@@ -787,7 +787,7 @@ document.addEventListener(
     () => updateEnhancedTimer()
 );
 
-updateWorkoutTimer();
+updateEnhancedTimer();
 
 // VERSION 9.1 - COUNTDOWN SETTINGS
 
