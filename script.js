@@ -777,7 +777,7 @@ resetTimerBtn.addEventListener("click", () => {
 };
 
     saveWorkoutTimer();
-    updateWorkoutTimer();
+    updateEnhancedTimer();
 });
 
 
@@ -787,7 +787,7 @@ document.addEventListener(
     () => updateEnhancedTimer()
 );
 
-updateEnhancedTimer();
+updateWorkoutTimer();
 
 // VERSION 9.1 - COUNTDOWN SETTINGS
 
