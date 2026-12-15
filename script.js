@@ -769,10 +769,12 @@ resetTimerBtn.addEventListener("click", () => {
     }
 
     workoutTimer = {
-        startedAt: null,
-        elapsed: 0,
-        state: "ready"
-    };
+    startedAt: null,
+    elapsed: 0,
+    state: "ready",
+    mode: timerMode.value,
+    target: getCountdownDuration()
+};
 
     saveWorkoutTimer();
     updateWorkoutTimer();
